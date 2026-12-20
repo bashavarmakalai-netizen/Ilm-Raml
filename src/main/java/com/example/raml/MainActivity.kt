@@ -57,6 +57,7 @@ private val HOUSE_AR = listOf(
 private fun textFor(language: AppLanguage, en: String, ta: String, ar: String) =
     when (language) { AppLanguage.ENGLISH -> en; AppLanguage.TAMIL -> ta; AppLanguage.ARABIC -> ar }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RamlApp() {
     var language by remember { mutableStateOf(AppLanguage.ENGLISH) }
