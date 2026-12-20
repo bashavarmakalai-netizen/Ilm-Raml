@@ -20,7 +20,8 @@ object RamlHistory {
     fun save(context: Context, entry: String) {
         require(entry.isNotBlank())
         val updated = (listOf(entry) + load(context)).take(MAX_ENTRIES)
-        val array = JSONArray().apply { updated.forEach { array.put(it) } }
+        val array = JSONArray()
+        updated.forEach { array.put(it) }
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putString(KEY_ENTRIES, array.toString()).apply()
     }
