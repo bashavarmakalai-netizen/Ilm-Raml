@@ -78,8 +78,8 @@ class CastTest {
         val second = HistoricalHouseTopics.forHouse(2)!!
         assertEquals("WELLCOME_MS_ARABIC_843", first.sourceId)
         assertEquals("f.39r", second.folio)
-        assertTrue(first.cautiousEnglish.contains("self"))
-        assertTrue(second.cautiousEnglish.contains("wealth"))
+        assertTrue(requireNotNull(first.cautiousEnglish).contains("self"))
+        assertTrue(requireNotNull(second.cautiousEnglish).contains("wealth"))
         assertEquals(12, HistoricalHouseTopics.entries.size)
         assertEquals(HouseEvidenceStatus.CATALOGUE_TRANSCRIPTION_NOT_COLLATED, first.evidenceStatus)
         assertEquals(HouseEvidenceStatus.NOT_PRESENT_IN_TRANSCRIBED_EXCERPT,
