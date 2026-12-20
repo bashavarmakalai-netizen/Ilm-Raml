@@ -44,7 +44,7 @@ fun ChartBoard(c: Chart) {
             ChartRow("Mothers", c.mothers)
             ChartRow("Daughters", c.daughters)
             ChartRow("Nieces", c.nieces)
-            ChartRow("Right Witness, Left Witness, Judge", listOf(c.rightWitness, c.leftWitness, c.judge))
+            ChartRow("Right Witness, Left Witness, Judge", listOf(c.rightWitness, c.leftWitness, c.judge, c.reconciler))
         }
     }
 }

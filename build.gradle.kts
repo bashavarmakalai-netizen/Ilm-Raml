@@ -10,10 +10,12 @@ android {
         applicationId = "com.example.raml"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "2.0.0"
+        val apiBase = providers.gradleProperty("RAML_API_BASE_URL").orElse("https://YOUR_BACKEND_HOST").get()
+        buildConfigField("String", "RAML_API_BASE_URL", "\"$apiBase\"")
     }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
     composeOptions { kotlinCompilerExtensionVersion = "1.5.14" }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -28,4 +30,11 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.9.0")
     implementation("androidx.core:core-ktx:1.13.1")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    // MainActivity launches the AI request from a Compose coroutine.
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+}
+
+dependencies {
+    testImplementation("junit:junit:4.13.2")
 }
